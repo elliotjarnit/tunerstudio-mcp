@@ -2,7 +2,8 @@ package tsmcp;
 
 import com.google.gson.JsonObject;
 import java.io.File;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -28,7 +29,7 @@ public final class Audit {
             line.addProperty("time", OffsetDateTime.now().toString());
             line.addProperty("action", action);
             line.add("detail", detail);
-            try (Writer w = new FileWriter(file, StandardCharsets.UTF_8, true)) {
+            try (Writer w = new OutputStreamWriter(new FileOutputStream(file, true), StandardCharsets.UTF_8)) {
                 w.write(line.toString());
                 w.write("\n");
             }

@@ -23,6 +23,6 @@ rm -rf "$OUT"
 mkdir -p "$OUT/classes"
 
 CP="$TS_HOME/TunerStudioMS.jar:$TS_HOME/lib/TunerStudioPluginAPI.jar:$TS_HOME/lib/gson-2.9.0.jar"
-"$JDK_BIN/javac" --release 17 -Xlint:-options -nowarn -cp "$CP" -d "$OUT/classes" "$HERE"/bridge/src/tsmcp/*.java
+"$JDK_BIN/javac" --release 8 -Xlint:-options -nowarn -cp "$CP" -d "$OUT/classes" "$HERE"/bridge/src/tsmcp/*.java
 "$JDK_BIN/jar" --create --file "$OUT/tsmcp-bridge.jar" --manifest "$HERE/bridge/MANIFEST.MF" -C "$OUT/classes" .
 echo "Built $OUT/tsmcp-bridge.jar"
